@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - Supplier / Purchase</title>
+    <link rel="stylesheet" href="Supplier.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-eye-low-vision"></i>
+            <span>LENSICO</span>
+        </div>
+       <nav>
+    <a href="Dashboard.html"><div class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</div></a>
+    <a href="New Customer.html"><div class="nav-item"><i class="fa-solid fa-user-plus"></i> New Customer</div></a>
+    <a href="search.html"><div class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> Search Record</div></a>
+    <a href="repair.html"><div class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Repair Job</div></a>
+    <a href="sales.html"><div class="nav-item"><i class="fa-solid fa-chart-line"></i> Sales & Reports</div></a>
+    <a href="inventory.html"><div class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div></a>
+    <a href="Supplier.html"><div class="nav-item active"><i class="fa-solid fa-truck"></i> Supplier</div></a>
+    <a href="Vouchers.html"><div class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Vouchers</div></a>
+</nav>
+        <div class="sidebar-footer">
+         <a href="Login.html"><div class="nav-item logout"><i class="fa-solid fa-power-off"></i> Logout</div></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="page-header">
+            <div class="header-title"><h1>Purchase / Stock Entry</h1></div>
+            <div class="shop-info-mini"><p>Manage Stock Purchasing</p></div>
+        </header>
+
+        <form id="purchaseForm" onsubmit="return savePurchase(event)">
+            
+            <div class="purchase-grid-layout">
+                
+                <div class="card supplier-info-card">
+                    <h3 class="section-title">Supplier Information</h3>
+
+                    <div class="form-group">
+                     <label>Company Name</label>
+                   <div class="input-icon">
+                   <i class="fa-solid fa-building"></i>
+                   <input type="text" id="suppCompany" placeholder="Enter Company Name">
+                    </div>
+                     </div>
+                    
+                    <div class="form-group">
+                        <label>Supplier Name</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <input type="text" id="suppName" placeholder="Enter Name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="text" id="suppPhone" placeholder="0300-1234567">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Address</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <input type="text" id="suppAddress" placeholder="Enter Address">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>PO No / Bill No</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <input type="text" id="billNo" placeholder="Auto Generated" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <input type="date" id="purchDate">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-column-stack">
+                    
+                    <div class="card items-card">
+                        <h3 class="section-title">Items / Stock Details</h3>
+                        
+                        <div class="table-container">
+                            <table class="stock-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 25%;">Item Name</th>
+                                        <th style="width: 15%;">Category</th>
+                                        <th style="width: 10%;">Qty</th>
+                                        <th style="width: 15%;">Cost (Buy)</th>
+                                        <th style="width: 15%;">Sale (MRP)</th>
+                                        <th style="width: 15%;">Total</th>
+                                        <th style="width: 5%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stockBody">
+                                    <tr>
+                                        <td><input type="text" placeholder="Item Name" class="t-name" required></td>
+                                        <td>
+                                            <select class="t-cat">
+                                                <option>Frame</option>
+                                                <option>Lens</option>
+                                                <option>Contact Lens</option>
+                                                <option>Solution</option>
+                                                <option>Other</option>
+                                            </select>
+                                        </td>
+                                        <td><input type="number" class="t-qty" value="1" min="0" oninput="calcRow(this)"></td>
+                                        <td><input type="number" class="t-cost" placeholder="0" min="0" oninput="calcRow(this)"></td>
+                                        <td><input type="number" class="t-mrp" placeholder="0" min="0"></td>
+                                        <td><span class="t-total">0.00</span></td>
+                                        <td><button type="button" class="btn-del-row" onclick="removeRow(this)"><i class="fa-solid fa-xmark"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <button type="button" class="btn-add-row" onclick="addRow()"><i class="fa-solid fa-plus"></i> Add Item Row</button>
+                    </div>
+
+                    <div class="card payment-card">
+                        <h3 class="section-title">Bill Details</h3>
+                        
+                        <div class="bill-grid">
+                            <div class="bill-info">
+                                <div class="bill-row">
+                                    <span>Total Pieces:</span>
+                                    <strong id="totalItems">0</strong>
+                                </div>
+                                <div class="bill-row grand">
+                                    <span>Invoice Amount:</span>
+                                    <strong id="invoiceAmt">Rs. 0.00</strong>
+                                </div>
+                            </div>
+
+                            <div class="bill-payment">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label>Previous Balance</label>
+                                    <div class="input-icon">
+                                        <i class="fa-solid fa-clock-rotate-left"></i>
+                                        <input type="number" id="prevBal" placeholder="0" oninput="calcFinalBal()">
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label>Advance Amount</label>
+                                    <div class="input-icon">
+                                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                                        <input type="number" id="advanceAmt" placeholder="0" oninput="calcFinalBal()">
+                                    </div>
+                                </div>
+
+                                <div class="bill-row due">
+                                    <span>Current Balance Due:</span>
+                                    <strong id="finalBalDue">Rs. 0.00</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="button" class="btn-reset" onclick="resetForm()">Clear All</button>
+                            <button type="submit" class="btn-save">Save Purchase</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="Supplier.js"></script>
+</body>
+</html>

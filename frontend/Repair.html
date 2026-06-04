@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - Repair Job</title>
+    <link rel="stylesheet" href="Repair.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-eye-low-vision"></i>
+            <span>LENSICO</span>
+        </div>
+        <nav>
+            <a href="Dashboard.html"><div class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</div></a>
+            <a href="New Customer.html"><div class="nav-item"><i class="fa-solid fa-user-plus"></i> New Customer</div></a>
+            <a href="search.html"><div class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> Search Record</div></a>
+            <a href="Repair.html"><div class="nav-item active"><i class="fa-solid fa-screwdriver-wrench"></i> Repair Job</div></a>
+            <a href="Sales.html"><div class="nav-item"><i class="fa-solid fa-chart-line"></i> Sales & Reports</div></a>
+            <a href="inventory.html"><div class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div></a>
+            <a href="Supplier.html"><div class="nav-item"><i class="fa-solid fa-truck"></i> Supplier</div></a>
+            <a href="Voucher.html"><div class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Vouchers</div></a>
+        </nav>
+        <div class="sidebar-footer">
+        <a href="Login.html"><div class="nav-item logout"><i class="fa-solid fa-power-off"></i> Logout</div></a>
+
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="page-header">
+            <div class="header-title"><h1>Repair Job Management</h1></div>
+            <div class="shop-info-mini"><p>Manage Frame Repairs & Adjustments</p></div>
+        </header>
+
+        <form id="repairForm" onsubmit="return saveRepair(event)">
+            <div class="repair-layout">
+                
+                <!-- Left Side: Form -->
+                <div class="form-section">
+                    
+                    <!-- Customer & Repair Info -->
+                    <div class="card">
+                        <h3 class="section-title">Customer & Repair Info</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Customer Name</label>
+                                <div class="input-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="custName" placeholder="Enter Name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Number</label>
+                                <div class="input-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input type="text" id="custPhone" placeholder="0300-1234567">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Repairing Details</label>
+                            <textarea id="repairDetails" rows="4" placeholder="e.g. Frame repair, Screw tightening, Lens change..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Dates & Payment -->
+                    <div class="card">
+                        <h3 class="section-title">Dates & Payment</h3>
+                        <div class="grid-2-col">
+                            <div class="form-group">
+                                <label>Receiving Date</label>
+                                <input type="date" id="receiveDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Delivery Date (Due)</label>
+                                <input type="date" id="deliveryDate">
+                            </div>
+                        </div>
+
+                        <div class="payment-box">
+                            <div class="form-group">
+                                <label>Total Amount</label>
+                                <input type="number" id="totalAmt" placeholder="0" oninput="calcRepairBal()">
+                            </div>
+                            <div class="form-group">
+                                <label>Advance Payment</label>
+                                <input type="number" id="advanceAmt" placeholder="0" oninput="calcRepairBal()">
+                            </div>
+                            <div class="balance-display">
+                                <span>Balance Due:</span>
+                                <strong id="balanceAmt">Rs. 0</strong>
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="reset" class="btn-reset">Reset</button>
+                            <button type="submit" class="btn-save">Save Repair</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Stats & Recent -->
+                <div class="stats-section">
+                    
+                    <!-- Today Stats -->
+                    <div class="card stats-card">
+                        <h3 class="section-title">Today's Summary</h3>
+                        <div class="summary-box">
+                            <div class="sum-item">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                                <div class="sum-info">
+                                    <span>Total Jobs</span>
+                                    <h2 id="todayJobs">0</h2>
+                                </div>
+                            </div>
+                            <div class="sum-item">
+                                <i class="fa-solid fa-coins"></i>
+                                <div class="sum-info">
+                                    <span>Earnings</span>
+                                    <h2 id="todayEarning">Rs. 0</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Repairs -->
+                    <div class="card recent-card">
+                        <h3 class="section-title">Pending Repairs</h3>
+                        <div class="recent-list" id="recentList">
+                            <!-- Dummy Item -->
+                            <div class="recent-item no-data">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <p>No pending jobs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <script src="Repair.js"></script>
+</body>
+</html>

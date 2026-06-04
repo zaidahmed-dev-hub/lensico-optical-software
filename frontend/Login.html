@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - Login</title>
+    <link rel="stylesheet" href="Login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-header">
+                <i class="fa-solid fa-eye-low-vision"></i>
+                <h1>LENSICO</h1>
+                <p>Optical Management System</p>
+            </div>
+
+            <form id="loginForm" onsubmit="return handleLogin(event)">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+
+                <div class="options">
+                    <label><input type="checkbox" id="remember"> Remember me</label>
+                </div>
+
+                <button type="submit" class="btn-login">
+            <a href="Dashboard.html"> <!--<i class="fa-solid fa-right-to-bracket"></i>--></a> Login
+                </button>
+            </form>
+
+            <div class="footer-text">
+                <p>Developed by <strong>Xpert Solutions</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="Login.js"></script>
+</body>
+</html>

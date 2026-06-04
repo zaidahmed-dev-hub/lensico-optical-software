@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - Sales & Reports</title>
+    <link rel="stylesheet" href="Sales.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-eye-low-vision"></i>
+            <span>LENSICO</span>
+        </div>
+        <nav>
+            <a href="Dashboard.html"><div class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</div></a>
+            <a href="New Customer.html"><div class="nav-item"><i class="fa-solid fa-user-plus"></i> New Customer</div></a>
+            <a href="search.html"><div class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> Search Record</div></a>
+            <a href="repair.html"><div class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Repair Job</div></a>
+            <a href="Sales.html"><div class="nav-item active"><i class="fa-solid fa-chart-line"></i> Sales & Reports</div></a>
+            <a href="inventory.html"><div class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div></a>
+            <a href="Supplier.html"><div class="nav-item"><i class="fa-solid fa-truck"></i> Supplier</div></a>
+            <a href="Vouchers.html"><div class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Vouchers</div></a>
+        </nav>
+        <div class="sidebar-footer">
+        <a href="Login.html"><div class="nav-item logout"><i class="fa-solid fa-power-off"></i> Logout</div></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="page-header">
+            <div class="header-title"><h1>Sales & Reports</h1></div>
+            <div class="shop-info-mini"><p>Financial Overview & Transactions</p></div>
+        </header>
+
+        <div class="sales-layout">
+            
+            <!-- Left Side: Filters -->
+            <div class="filter-section">
+                <div class="card">
+                    <h3 class="section-title">Filter Sales</h3>
+                    
+                    <div class="form-group">
+                        <label>Sale Type</label>
+                        <select id="saleType">
+                            <option>All Sales</option>
+                            <option>Retail</option>
+                            <option>Wholesale</option>
+                            <option>Repair</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>From Date</label>
+                        <input type="date" id="fromDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>To Date</label>
+                        <input type="date" id="toDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Search</label>
+                        <input type="text" id="searchSale" placeholder="Name, Invoice #...">
+                    </div>
+
+                    <button class="btn-filter">
+                        <i class="fa-solid fa-filter"></i> Apply Filter
+                    </button>
+                    
+                    <div class="divider"></div>
+
+                    <button class="btn-add-sale" id="addNewSaleBtn">
+                        <i class="fa-solid fa-plus"></i> Add New Sale
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: Stats & Table -->
+            <div class="data-section">
+                
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <div class="stat-info">
+                            <span>Total Revenue</span>
+                            <h2 id="totalRevenue">Rs. 0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-users"></i>
+                        <div class="stat-info">
+                            <span>Customers</span>
+                            <h2 id="totalCustomers">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-box-open"></i>
+                        <div class="stat-info">
+                            <span>Products Sold</span>
+                            <h2 id="totalProducts">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-eye"></i>
+                        <div class="stat-info">
+                            <span>Prescriptions</span>
+                            <h2 id="totalPrescriptions">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Table -->
+                <div class="card table-card">
+                    <h3 class="section-title">Sales Data <small>(Showing May 2026 Statistics)</small></h3>
+                    
+                    <div class="table-container">
+                        <table class="sales-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Date</th>
+                                    <th>Customer Name</th>
+                                    <th>Type</th>
+                                    <th>Total Amount</th>
+                                    <th>Paid</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBody">
+                                <!-- Dummy Row for design -->
+                                <tr>
+                                    <td colspan="8" class="no-data">
+                                        <i class="fa-solid fa-folder-open"></i>
+                                        <p>No Sales Found</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <span>Showing 0 - 0 of 0 items</span>
+                        <div class="page-buttons">
+                            <button disabled>Previous</button>
+                            <button class="active-page">1</button>
+                            <button disabled>Next</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="Sales.js"></script>
+</body>
+</html>

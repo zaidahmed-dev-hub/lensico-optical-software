@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - Inventory Control</title>
+    <link rel="stylesheet" href="Inventory.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar (Standard) -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-eye-low-vision"></i>
+            <span>LENSICO</span>
+        </div>
+        <nav>
+            <a href="Dashboard.html"><div class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</div></a>
+            <a href="New Customer.html"><div class="nav-item"><i class="fa-solid fa-user-plus"></i> New Customer</div></a>
+            <a href="search.html"><div class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> Search Record</div></a>
+            <a href="repair.html"><div class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Repair Job</div></a>
+            <a href="sales.html"><div class="nav-item"><i class="fa-solid fa-chart-line"></i> Sales & Reports</div></a>
+            <a href="Inventory.html"><div class="nav-item active"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div></a>
+            <a href="Supplier.html"><div class="nav-item"><i class="fa-solid fa-truck"></i> Supplier</div></a>
+            <a href="Vouchers.html"><div class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Vouchers</div></a>
+        </nav>
+        <div class="sidebar-footer">
+        <a href="Login.html"><div class="nav-item logout"><i class="fa-solid fa-power-off"></i> Logout</div></a>
+
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="page-header">
+            <div class="header-title"><h1>Inventory Control Center</h1></div>
+            <div class="shop-info-mini"><p>Stock Overview & Management</p></div>
+        </header>
+
+        <!-- TOP STATS SECTION -->
+        <div class="stats-grid">
+            <!-- Card 1: Stock Value -->
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fa-solid fa-coins"></i></div>
+                <div class="stat-info">
+                    <h3>Total Stock Value (Cost)</h3>
+                    <p id="totalCostValue">Rs. 0</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Expected Revenue -->
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="stat-info">
+                    <h3>Expected Revenue (Sale)</h3>
+                    <p id="totalSaleValue">Rs. 0</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Estimated Profit -->
+            
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-chart-pie"></i></div> <!-- Icon Changed -->
+            <div class="stat-info">
+            <h3>Estimated Profit</h3>
+            <p id="totalProfitValue">Rs. 0</p>
+          </div>
+         </div>
+
+            <!-- Card 4: Low Stock Alert -->
+            <div class="stat-card alert-card">
+                <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="stat-info">
+                    <h3>Low Stock Alerts</h3>
+                    <p id="lowStockCount"><span>0</span> Items</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- INVENTORY MANAGEMENT SECTION -->
+        <div class="management-section">
+            <h2 class="section-heading">Inventory Management</h2>
+            
+            <div class="category-grid">
+                
+                <!-- Box 1: Frames -->
+                <div class="category-box">
+                    <div class="cat-header">
+                        <i class="fa-solid fa-glasses"></i>
+                        <h3>Frames</h3>
+                    </div>
+                    <p class="cat-desc">Manage Optical Frames Stock</p>
+                    <div class="cat-buttons">
+                        <button class="btn-cat-add" id="addFrameBtn"><i class="fa-solid fa-plus"></i> Add New</button>
+                        <button class="btn-cat-view" id="viewFrameBtn"><i class="fa-solid fa-eye"></i> View All</button>
+                    </div>
+                </div>
+
+                <!-- Box 2: Standard Lenses -->
+                <div class="category-box">
+                    <div class="cat-header">
+                        <i class="fa-solid fa-eye"></i>
+                        <h3>Standard Lenses</h3>
+                    </div>
+                    <p class="cat-desc">CR-39, Blue Cut, Photochromic</p>
+                    <div class="cat-buttons">
+                        <button class="btn-cat-add" id="addLensBtn"><i class="fa-solid fa-plus"></i> Add New</button>
+                        <button class="btn-cat-view" id="viewLensBtn"><i class="fa-solid fa-eye"></i> View All</button>
+                    </div>
+                </div>
+
+                <!-- Box 3: Contact Lenses -->
+                <div class="category-box">
+                    <div class="cat-header">
+                        <i class="fa-solid fa-circle-dot"></i>
+                        <h3>Contact Lenses</h3>
+                    </div>
+                    <p class="cat-desc">Monthly, Daily, Colored Lenses</p>
+                    <div class="cat-buttons">
+                        <button class="btn-cat-add" id="addContactBtn"><i class="fa-solid fa-plus"></i> Add New</button>
+                        <button class="btn-cat-view" id="viewContactBtn"><i class="fa-solid fa-eye"></i> View All</button>
+                    </div>
+                </div>
+
+                <!-- Box 4: Accessories -->
+                <div class="category-box">
+                    <div class="cat-header">
+                        <i class="fa-solid fa-screwdriver"></i>
+                        <h3>Accessories</h3>
+                    </div>
+                    <p class="cat-desc">Solutions, Cases, Cords</p>
+                    <div class="cat-buttons">
+                        <button class="btn-cat-add" id="addAccessBtn"><i class="fa-solid fa-plus"></i> Add New</button>
+                        <button class="btn-cat-view" id="viewAccessBtn"><i class="fa-solid fa-eye"></i> View All</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="Inventory.js"></script>
+</body>
+</html>

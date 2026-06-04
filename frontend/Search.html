@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - Search Records</title>
+    <link rel="stylesheet" href="Search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-eye-low-vision"></i>
+            <span>LENSICO</span>
+        </div>
+        <nav>
+            <a href="Dashboard.html"><div class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</div></a>
+            <a href="New Customer.html"><div class="nav-item"><i class="fa-solid fa-user-plus"></i> New Customer</div></a>
+            <a href="Search.html"><div class="nav-item active"><i class="fa-solid fa-magnifying-glass"></i> Search Record</div></a>
+            <a href="Repair.html"><div class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Repair Job</div></a>
+            <a href="Sales.html"><div class="nav-item"><i class="fa-solid fa-chart-line"></i> Sales & Reports</div></a>
+            <a href="inventory.html"><div class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div></a>
+            <a href="Supplier.html"><div class="nav-item"><i class="fa-solid fa-truck"></i> Supplier</div></a>
+            <a href="Voucher.html"><div class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Vouchers</div></a>
+        </nav>
+        <div class="sidebar-footer">
+        <a href="Login.html"><div class="nav-item logout"><i class="fa-solid fa-power-off"></i> Logout</div></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="page-header">
+            <div class="header-title"><h1>Search Customer Records</h1></div>
+            <div class="shop-info-mini"><p>Find History & Prescriptions</p></div>
+        </header>
+
+        <div class="search-container">
+            
+            <!-- Search Input Card -->
+            <div class="card search-box">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search by Name, Phone, or Invoice #...">
+                </div>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>From Date</label>
+                        <input type="date" id="fromDate">
+                    </div>
+                    <div class="filter-group">
+                        <label>To Date</label>
+                        <input type="date" id="toDate">
+                    </div>
+                    <button class="btn-search" onclick="performSearch()">Search Records</button>
+                </div>
+            </div>
+
+            <!-- Results Table -->
+            <div class="card results-card">
+                <h3 class="section-title">Search Results</h3>
+                
+                <div class="table-container">
+                    <table class="result-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Date</th>
+                                <th>Customer Name</th>
+                                <th>Phone</th>
+                                <th>Vision (R/L)</th>
+                                <th>Balance</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <!-- Dummy Data Row -->
+                            <tr>
+                                <td colspan="7" class="no-data">
+                                    <i class="fa-solid fa-search"></i>
+                                    <p>No records found. Try a different search.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="Search.js"></script>
+</body>
+</html>

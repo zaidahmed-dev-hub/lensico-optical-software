@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - New Customer</title>
+    <link rel="stylesheet" href="New Customer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-eye-low-vision"></i>
+            <span>LENSICO</span>
+        </div>
+        <nav>
+            <a href="Dashboard.html"><div class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</div></a>
+            <a href="New Customer.html"><div class="nav-item active"><i class="fa-solid fa-user-plus"></i> New Customer</div></a>
+            <a href="search.html"><div class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> Search Record</div></a>
+            <a href="repair.html"><div class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Repair Job</div></a>
+            <a href="sales.html"><div class="nav-item"><i class="fa-solid fa-chart-line"></i> Sales & Reports</div></a>
+            <a href="inventory.html"><div class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div></a>
+            <a href="Supplier.html"><div class="nav-item "><i class="fa-solid fa-truck"></i> Supplier</div></a>
+            <a href="Vouchers.html"><div class="nav-item"><i class="fa-solid fa-file-invoice-dollar"></i> Vouchers</div></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="Login.html"><div class="nav-item logout"><i class="fa-solid fa-power-off"></i> Logout</div></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="page-header">
+            <div class="header-title"><h1>Add Prescription / Customer</h1></div>
+            <div class="shop-info-mini"><p>Welcome, Admin | <span id="currentDate">Date Loading...</span></p></div>
+        </header>
+
+        <!-- FORM START -->
+        <form id="customerForm" onsubmit="return showPreview(event)">
+            <div class="main-grid">
+                
+                <!-- Customer Info -->
+                <div class="card card-half">
+                    <div class="card-header">
+                        <h3 class="section-title">Customer Info</h3>
+                        <span class="serial-tag">Serial: 0001</span>
+                    </div>
+                    <div class="input-row full">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="custName" placeholder="Person Name" required>
+                        </div>
+                    </div>
+                    <div class="input-row full">
+                        <div class="input-group">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="text" id="contact" placeholder="Contact Number">
+                        </div>
+                    </div>
+                    <div class="input-row special-row">
+                        <div class="gender-box">
+                            <input type="radio" name="gender" id="male" value="Male" checked> <label for="male">Male</label>
+                            <input type="radio" name="gender" id="female" value="Female"> <label for="female">Female</label>
+                        </div>
+                        <div class="age-input"><input type="number" id="age" placeholder="Age"></div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user-md"></i>
+                            <select id="recommendedBy">
+                                <option value="self">Recommended By: Self</option>
+                                <option value="doctor">Recommended By: Doctor</option>
+                            </select>
+                        </div>
+                        <div class="input-group hidden" id="doctorNameField">
+                            <input type="text" id="docName" placeholder="Doctor Name">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Details -->
+                <div class="card card-half payment-card">
+                    <h3 class="section-title">Payment Details</h3>
+                    <div class="payment-grid">
+                        <div class="pay-input">
+                            <label>Actual Total</label>
+                            <div class="p-field"><i class="fa-solid fa-calculator"></i><input type="number" id="totalAmt"></div>
+                        </div>
+                        <div class="pay-input">
+                            <label>Discounted Price</label>
+                            <div class="p-field"><i class="fa-solid fa-tag"></i><input type="number" id="discountAmt"></div>
+                        </div>
+                        <div class="pay-input">
+                            <label>Advance Received</label>
+                            <div class="p-field"><i class="fa-solid fa-hand-holding-dollar"></i><input type="number" id="advanceAmt"></div>
+                        </div>
+                        <div class="pay-input balance-highlight">
+                            <label>Remaining Balance</label>
+                            <div class="p-field balance-value" id="balanceText">0</div>
+                        </div>
+                    </div>
+                    <div class="date-grid">
+                        <div class="date-input"><label>Order Date</label><input type="datetime-local" id="orderDate"></div>
+                        <div class="date-input"><label>Delivery Date</label><input type="datetime-local" id="deliveryDate"></div>
+                    </div>
+                </div>
+
+                <!-- Vision Details -->
+                <div class="card card-half">
+                    <h3 class="section-title">Vision / Eye Details</h3>
+                    <div class="eye-container">
+                        <div class="eye-box">
+                            <span class="eye-label"><i class="fa-solid fa-eye"></i> Right Eye (OD)</span>
+                            <div class="vision-inputs">
+                                <div class="v-field"><label>SPH</label><select class="sph-cyl-drop" id="rsph"></select></div>
+                                <div class="v-field"><label>CYL</label><select class="sph-cyl-drop" id="rcyl"></select></div>
+                                <div class="v-field"><label>Axis</label><input type="text" id="raxis" value="0"></div>
+                                <div class="v-field"><label>VA</label><input type="text" id="rva" value="6/6"></div>
+                            </div>
+                            <div class="add-field"><label>ADD (Right)</label><input type="text" id="radd" value="0.00"></div>
+                        </div>
+                        <div class="eye-box">
+                            <span class="eye-label" style="color: #ef6c00;"><i class="fa-solid fa-eye"></i> Left Eye (OS)</span>
+                            <div class="vision-inputs">
+                                <div class="v-field"><label>SPH</label><select class="sph-cyl-drop" id="lsph"></select></div>
+                                <div class="v-field"><label>CYL</label><select class="sph-cyl-drop" id="lcyl"></select></div>
+                                <div class="v-field"><label>Axis</label><input type="text" id="laxis" value="0"></div>
+                                <div class="v-field"><label>VA</label><input type="text" id="lva" value="6/6"></div>
+                            </div>
+                            <div class="add-field"><label>ADD (Left)</label><input type="text" id="ladd" value="0.00"></div>
+                        </div>
+                    </div>
+                    <div class="ipd-bar">
+                        <div class="ipd-text">Pupillary Distance (IPD)</div>
+                        <div class="ipd-value"><input type="number" id="ipd" value="64"> <span>mm</span></div>
+                    </div>
+                </div>
+
+                <!-- Inventory Mapping -->
+                <div class="card card-half">
+                    <h3 class="section-title">Inventory Mapping</h3>
+                    <div class="inventory-group">
+                        <label class="sub-label">FRAME SELECTION</label>
+                        <div class="radio-group">
+                            <input type="radio" name="frameMode" id="searchInv" checked> <label for="searchInv">Inventory</label>
+                            <input type="radio" name="frameMode" id="manualFrame"> <label for="manualFrame">Manual</label>
+                        </div>
+                        <div class="input-group search-bar">
+                            <i class="fa-solid fa-barcode"></i>
+                            <input type="text" id="frameSearch" placeholder="Model No / Barcode">
+                        </div>
+                    </div>
+                    <div class="eye-mapping-grid">
+                        <div class="lens-mapping">
+                            <label>RIGHT EYE LENS</label>
+                            <input type="text" id="rLens" placeholder="Search Lens...">
+                        </div>
+                        <div class="lens-mapping">
+                            <label>LEFT EYE LENS</label>
+                            <input type="text" id="lLens" placeholder="Search Lens...">
+                        </div>
+                    </div>
+                    <div class="remarks-box">
+                        <textarea id="remarks" placeholder="Special Remarks / Notes..."></textarea>
+                    </div>
+                    <div class="action-buttons">
+                        <!-- Reset Button with ID -->
+                        <button type="button" class="btn-reset" id="resetBtn">Clear Form</button>
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-save">Preview & Save</button>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <!-- MODAL -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <div id="previewBody"></div>
+            <div class="modal-footer">
+                <!-- Close Button with ID -->
+                <button class="btn-close" id="closeBtn">Back to Edit</button>
+                <!-- Print Button with ID -->
+                <button class="btn-print" id="printBtn">Save & Print</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Link -->
+    <script src="New Customer.js"></script>
+</body>
+</html>

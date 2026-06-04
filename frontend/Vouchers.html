@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lensico - Vouchers & Expenses</title>
+    <link rel="stylesheet" href="Vouchers.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-eye-low-vision"></i>
+            <span>LENSICO</span>
+        </div>
+        <nav>
+            <a href="Dashboard.html"><div class="nav-item"><i class="fa-solid fa-house"></i> Dashboard</div></a>
+            <a href="New Customer.html"><div class="nav-item"><i class="fa-solid fa-user-plus"></i> New Customer</div></a>
+            <a href="search.html"><div class="nav-item"><i class="fa-solid fa-magnifying-glass"></i> Search Record</div></a>
+            <a href="repair.html"><div class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Repair Job</div></a>
+            <a href="Sales.html"><div class="nav-item"><i class="fa-solid fa-chart-line"></i> Sales & Reports</div></a>
+            <a href="inventory.html"><div class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div></a>
+            <a href="Supplier.html"><div class="nav-item"><i class="fa-solid fa-truck"></i> Supplier</div></a>
+            <a href="Vouchers.html"><div class="nav-item active"><i class="fa-solid fa-file-invoice-dollar"></i> Vouchers</div></a>
+        </nav>
+        <div class="sidebar-footer">
+        <a href="Login.html"><div class="nav-item logout"><i class="fa-solid fa-power-off"></i> Logout</div></a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <header class="page-header">
+            <div class="header-title"><h1>Vouchers & Expenses</h1></div>
+            <div class="shop-info-mini"><p>Manage Shop Expenses & Payments</p></div>
+        </header>
+
+        <div class="voucher-layout">
+            
+            <!-- Left Side: Filters -->
+            <div class="filter-section">
+                <div class="card">
+                    <h3 class="section-title">Filter Vouchers</h3>
+                    
+                    <div class="form-group">
+                        <label>Voucher Type</label>
+                        <select id="voucherType">
+                            <option>All Types</option>
+                            <option>Expense (Payment)</option>
+                            <option>Income (Receipt)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>From Date</label>
+                        <input type="date" id="fromDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>To Date</label>
+                        <input type="date" id="toDate">
+                    </div>
+
+                    <button class="btn-filter">
+                        <i class="fa-solid fa-filter"></i> Apply Filter
+                    </button>
+                    
+                    <div class="divider"></div>
+
+                    <button class="btn-add-voucher" id="addVoucherBtn">
+                        <i class="fa-solid fa-plus"></i> Add New Voucher
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Side: Stats & Table -->
+            <div class="data-section">
+                
+                <!-- Stats Cards -->
+                <div class="stats-row">
+                    <div class="stat-box expense">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                        <div class="stat-info">
+                            <span>Total Expenses</span>
+                            <h2 id="totalExpense">Rs. 0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-box income">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                        <div class="stat-info">
+                            <span>Total Income</span>
+                            <h2 id="totalIncome">Rs. 0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voucher Table -->
+                <div class="card table-card">
+                    <h3 class="section-title">Voucher List</h3>
+                    
+                    <div class="table-container">
+                        <table class="voucher-table">
+                            <thead>
+                                <tr>
+                                    <th>Voucher #</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Category</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="voucherTableBody">
+                                <tr>
+                                    <td colspan="7" class="no-data">
+                                        <i class="fa-solid fa-receipt"></i>
+                                        <p>No Vouchers Found</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination">
+                        <span>Showing 0 - 0 of 0 items</span>
+                        <div class="page-buttons">
+                            <button disabled>Previous</button>
+                            <button class="active-page">1</button>
+                            <button disabled>Next</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="Vouchers.js"></script>
+</body>
+</html>
